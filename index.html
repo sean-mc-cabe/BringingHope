@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bringing Hope NI — Practical support for cancer patients across Northern Ireland</title>
+<meta name="description" content="Bringing Hope to People with Cancer is a Northern Ireland charity providing practical support — financial help, respite at Hopefield House, counselling and advice — to cancer patients and their families since 2006.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Home-specific layouts */
+.hero { padding: 80px 32px 100px; position: relative; overflow: hidden; }
+.hero-inner {
+  max-width: var(--max-w); margin: 0 auto;
+  display: grid; grid-template-columns: 1.15fr 1fr;
+  gap: 80px; align-items: center;
+}
+.hero-text .eyebrow {
+  font-size: 13px; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 28px;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-text .eyebrow::before {
+  content: ''; display: inline-block;
+  width: 32px; height: 2px; background: var(--yellow);
+}
+.hero h1 {
+  font-family: 'Fraunces', serif; font-weight: 400;
+  font-size: clamp(42px, 6vw, 78px);
+  line-height: 1.02; letter-spacing: -0.025em;
+  color: var(--teal-ink); margin-bottom: 28px;
+}
+.hero h1 em { font-style: italic; font-weight: 300; color: var(--teal); }
+.hero-text p.lede {
+  font-size: 19px; line-height: 1.55;
+  color: var(--grey-mid); max-width: 520px;
+  margin-bottom: 40px;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-visual {
+  position: relative; aspect-ratio: 4/5;
+  border-radius: var(--rad);
+  background: linear-gradient(135deg, #0087af 0%, #00566f 100%);
+  overflow: hidden; box-shadow: var(--shadow-lift);
+}
+.hero-visual::before {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(246, 219, 6, 0.25) 0%, transparent 45%),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.18) 0%, transparent 50%);
+}
+.hero-visual::after {
+  content: ''; position: absolute;
+  bottom: -40px; right: -40px;
+  width: 200px; height: 200px;
+  background: var(--yellow); border-radius: 50%; opacity: 0.95;
+}
+.hero-quote {
+  position: absolute; bottom: 32px; left: 32px; right: 32px;
+  z-index: 2; font-family: 'Fraunces', serif;
+  font-style: italic; font-size: 18px; line-height: 1.4;
+  color: var(--white);
+}
+.hero-quote .attr {
+  display: block; margin-top: 10px;
+  font-family: 'Manrope', sans-serif;
+  font-style: normal; font-size: 13px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85;
+}
+.trust-strip {
+  max-width: var(--max-w); margin: 60px auto 0;
+  padding: 36px 32px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 40px; flex-wrap: wrap;
+  border-top: 1px solid var(--grey-soft);
+}
+.trust-item { display: flex; align-items: center; gap: 14px; }
+.trust-num {
+  font-family: 'Fraunces', serif; font-size: 36px;
+  font-weight: 400; color: var(--teal); line-height: 1;
+}
+.trust-label {
+  font-size: 13px; font-weight: 500; color: var(--grey-mid);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  max-width: 140px; line-height: 1.3;
+}
+
+.things-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0; border-top: 1px solid var(--grey-soft); border-left: 1px solid var(--grey-soft);
+}
+.thing-card {
+  padding: 36px 32px;
+  border-right: 1px solid var(--grey-soft); border-bottom: 1px solid var(--grey-soft);
+  transition: background .25s;
+}
+.thing-card:hover { background: var(--white); }
+.thing-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--yellow-soft);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 22px;
+}
+.thing-icon svg { width: 22px; height: 22px; stroke: var(--teal-deep); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.thing-title {
+  font-family: 'Fraunces', serif; font-weight: 500;
+  font-size: 22px; line-height: 1.2; margin-bottom: 10px; color: var(--teal-ink);
+}
+.thing-desc { font-size: 15px; color: var(--grey-mid); line-height: 1.55; }
+
+.pathways { background: var(--white); }
+.pathways-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 28px; margin-top: 60px;
+}
+
+.hopefield { padding: 100px 32px; background: var(--cream-warm); }
+.hopefield-inner {
+  max-width: var(--max-w); margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1.1fr;
+  gap: 80px; align-items: center;
+}
+.hopefield-visual {
+  aspect-ratio: 5/4; border-radius: var(--rad);
+  background: linear-gradient(135deg, #f6db06 0%, #ffe97a 100%);
+  position: relative; overflow: hidden; box-shadow: var(--shadow-lift);
+}
+.hopefield-visual::before {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 70% 30%, rgba(0, 135, 175, 0.18) 0%, transparent 55%),
+    radial-gradient(circle at 30% 70%, rgba(255, 255, 255, 0.4) 0%, transparent 50%);
+}
+.hopefield-visual .badge-circle {
+  position: absolute; top: 32px; right: 32px;
+  width: 110px; height: 110px; border-radius: 50%;
+  background: var(--teal-ink); color: var(--cream);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: 'Fraunces', serif;
+  font-size: 14px; line-height: 1.2; font-style: italic; padding: 16px;
+}
+
+.story {
+  background: var(--teal-ink); color: var(--cream);
+  padding: 100px 32px; position: relative; overflow: hidden;
+}
+.story::before {
+  content: ''; position: absolute; top: -100px; right: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(246, 219, 6, 0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.story-inner { max-width: 900px; margin: 0 auto; position: relative; text-align: center; }
+.story-mark {
+  font-family: 'Fraunces', serif; font-size: 80px; line-height: 1;
+  color: var(--yellow); font-style: italic; margin-bottom: 20px;
+}
+.story blockquote {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(28px, 3.5vw, 42px);
+  line-height: 1.25; font-weight: 300; letter-spacing: -0.015em;
+  margin-bottom: 32px;
+}
+.story-attr {
+  font-size: 14px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7;
+}
+
+.involved-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 20px; margin-top: 60px;
+}
+.involved-card {
+  padding: 28px 24px; background: var(--white);
+  border-radius: var(--rad); border: 1px solid var(--grey-soft);
+  transition: all .25s;
+}
+.involved-card:hover {
+  background: var(--teal-ink); color: var(--cream);
+  border-color: var(--teal-ink); transform: translateY(-3px);
+}
+.involved-card:hover .involved-title { color: var(--cream); }
+.involved-card:hover .involved-link { color: var(--yellow); }
+.involved-icon {
+  font-family: 'Fraunces', serif; font-size: 28px;
+  color: var(--teal); margin-bottom: 16px;
+}
+.involved-card:hover .involved-icon { color: var(--yellow); }
+.involved-title {
+  font-family: 'Fraunces', serif; font-size: 20px; font-weight: 500;
+  margin-bottom: 8px; color: var(--teal-ink);
+}
+.involved-desc { font-size: 14px; line-height: 1.5; margin-bottom: 18px; opacity: 0.85; }
+.involved-link { font-size: 13px; font-weight: 600; color: var(--teal); letter-spacing: 0.04em; }
+
+@media (max-width: 900px) {
+  .hero { padding: 50px 20px 70px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 50px; }
+  .hero-visual { aspect-ratio: 4/3; }
+  .pathways-grid { grid-template-columns: 1fr; }
+  .hopefield { padding: 70px 20px; }
+  .hopefield-inner { grid-template-columns: 1fr; gap: 40px; }
+  .story { padding: 70px 20px; }
+  .involved-grid { grid-template-columns: repeat(2, 1fr); }
+  .trust-strip { gap: 28px; }
+  .trust-num { font-size: 28px; }
+}
+@media (max-width: 500px) { .involved-grid { grid-template-columns: 1fr; } }
+
+.hero-text > * { animation: fadeUp .9s ease forwards; opacity: 0; }
+.hero-text .eyebrow { animation-delay: .05s; }
+.hero-text h1 { animation-delay: .15s; }
+.hero-text .lede { animation-delay: .25s; }
+.hero-text .hero-actions { animation-delay: .35s; }
+.hero-visual { animation: fadeUp 1.1s ease .2s forwards; opacity: 0; }
+</style>
+</head>
+<body>
+
+<div class="announcement editable-marker">
+  Hopefield House respite stays now booking for spring 2026 —
+  <a href="get-support.html">apply for a stay</a>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"></span>
+      Bringing Hope NI
+    </a>
+    <nav class="primary">
+      <a href="about.html">About</a>
+      <a href="get-support.html">Get Support</a>
+      <a href="hopefield.html">Hopefield House</a>
+      <a href="get-involved.html">Get Involved</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a href="get-support.html" class="btn btn-ghost">Get Support</a>
+      <a href="#donate" class="btn btn-yellow">Donate</a>
+    </div>
+    <button class="mobile-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text editable-marker">
+      <div class="eyebrow">Northern Ireland · Since 2006</div>
+      <h1>Hope, in all the <em>little things.</em></h1>
+      <p class="lede">Practical support for cancer patients and their families across Northern Ireland — financial help, respite, counselling and the everyday things that make a difficult time a little easier.</p>
+      <div class="hero-actions">
+        <a href="get-support.html" class="btn btn-primary btn-large">Apply for support →</a>
+        <a href="#donate" class="btn btn-ghost btn-large">Make a donation</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-quote">
+        “When my husband was diagnosed, the smallest things felt impossible. Bringing Hope made them possible again.”
+        <span class="attr">— Supported family, Belfast</span>
+      </div>
+    </div>
+  </div>
+  <div class="trust-strip">
+    <div class="trust-item"><span class="trust-num">19</span><span class="trust-label">Years supporting NI families</span></div>
+    <div class="trust-item"><span class="trust-num">3</span><span class="trust-label">Bedroom respite home in Portrush</span></div>
+    <div class="trust-item"><span class="trust-num">100%</span><span class="trust-label">Northern Ireland focus</span></div>
+    <div class="trust-item"><span class="trust-num">NIC<br>102576</span><span class="trust-label">Registered NI charity</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-eyebrow">What we do</div>
+    <h2 class="section-heading">It's the <em>small, practical things</em> that bring relief.</h2>
+    <p class="section-intro">We were founded by people who understood from personal experience that when cancer touches a family, it's the everyday weight of the small things that becomes hardest to carry. Here's how we help.</p>
+    <div class="things-grid">
+      <div class="thing-card">
+        <div class="thing-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M5 9l7-7 7 7M5 15l7 7 7-7"/></svg></div>
+        <h3 class="thing-title">Financial assistance</h3>
+        <p class="thing-desc">Direct support with bills, travel costs and essential expenses during treatment.</p>
+      </div>
+      <div class="thing-card">
+        <div class="thing-icon"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3 class="thing-title">Benefits guidance</h3>
+        <p class="thing-desc">Helping families navigate what they're entitled to and access support faster.</p>
+      </div>
+      <div class="thing-card">
+        <div class="thing-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3 class="thing-title">Counselling service</h3>
+        <p class="thing-desc">A safe, confidential space to talk through what cancer is bringing into your life.</p>
+      </div>
+      <div class="thing-card">
+        <div class="thing-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div>
+        <h3 class="thing-title">Respite at Hopefield</h3>
+        <p class="thing-desc">A three-bedroom home in Portrush, just minutes from the beach. Yours for a short stay.</p>
+      </div>
+      <div class="thing-card">
+        <div class="thing-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3 class="thing-title">Furniture &amp; essentials</h3>
+        <p class="thing-desc">Donations of furniture, clothing and essentials, distributed where they're needed most.</p>
+      </div>
+      <div class="thing-card">
+        <div class="thing-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h3 class="thing-title">Advice &amp; signposting</h3>
+        <p class="thing-desc">A first call when you don't know where to turn. We'll help you find the right next step.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pathways">
+  <div class="section-inner">
+    <div class="section-eyebrow">Get support</div>
+    <h2 class="section-heading">Three ways to apply.</h2>
+    <p class="section-intro">Whether you're applying for yourself, for a loved one, or as a healthcare professional, we've made it as simple as possible.</p>
+    <div class="pathways-grid">
+      <a href="get-support.html#self" class="pathway-card">
+        <div class="pathway-num">01</div>
+        <h3 class="pathway-title">For yourself</h3>
+        <p class="pathway-desc">If you're a cancer patient living in Northern Ireland, apply directly. We aim to respond within a few working days.</p>
+        <span class="pathway-link">Apply for myself</span>
+      </a>
+      <a href="get-support.html#family" class="pathway-card">
+        <div class="pathway-num">02</div>
+        <h3 class="pathway-title">For a loved one</h3>
+        <p class="pathway-desc">Apply on behalf of a friend or family member. We'll need their permission to be in touch.</p>
+        <span class="pathway-link">Apply for someone else</span>
+      </a>
+      <a href="referrer-portal.html" class="pathway-card">
+        <div class="pathway-num">03</div>
+        <h3 class="pathway-title">Clinical referral</h3>
+        <p class="pathway-desc">Healthcare professionals: sign in with your work Microsoft credentials and refer a patient directly.</p>
+        <span class="pathway-link">Clinical referrer portal</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="hopefield">
+  <div class="hopefield-inner">
+    <div class="hopefield-visual">
+      <div class="badge-circle">A respite haven by the sea</div>
+    </div>
+    <div>
+      <div class="section-eyebrow">Hopefield House</div>
+      <h2 class="section-heading" style="font-size: clamp(30px, 4vw, 46px);">A short walk from the <em>award-winning beaches</em> of Portrush.</h2>
+      <p class="section-intro" style="margin-bottom: 32px;">A three-bedroom home given over to cancer patients and their families, free of charge, throughout the year. Sometimes the most healing thing is simply a few days away.</p>
+      <a href="hopefield.html" class="btn btn-primary btn-large">Apply for a stay →</a>
+    </div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="story-inner">
+    <div class="story-mark">"</div>
+    <blockquote>We were a group of people brought together by personal experience. We knew that it's the small, practical things that bring real relief — and we're still here, doing them, twenty years on.</blockquote>
+    <div class="story-attr">— Founding story · Bringing Hope NI</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-eyebrow">Get involved</div>
+    <h2 class="section-heading">Help us help more families.</h2>
+    <p class="section-intro">Every donation, event and volunteer hour goes directly into the small, practical things that change a difficult day.</p>
+    <div class="involved-grid">
+      <a href="get-involved.html#donate" class="involved-card">
+        <div class="involved-icon">£</div>
+        <div class="involved-title">Donate</div>
+        <div class="involved-desc">One-off or monthly. Every pound goes to NI families.</div>
+        <div class="involved-link">GIVE NOW →</div>
+      </a>
+      <a href="get-involved.html#events" class="involved-card">
+        <div class="involved-icon">✦</div>
+        <div class="involved-title">Fundraise</div>
+        <div class="involved-desc">Skydives, splash events, your own ideas — we'll help.</div>
+        <div class="involved-link">JOIN AN EVENT →</div>
+      </a>
+      <a href="get-involved.html#wills" class="involved-card">
+        <div class="involved-icon">∞</div>
+        <div class="involved-title">Gifts in Wills</div>
+        <div class="involved-desc">Free will-writing through our solicitor partner.</div>
+        <div class="involved-link">LEARN MORE →</div>
+      </a>
+      <a href="get-involved.html#corporate" class="involved-card">
+        <div class="involved-icon">◈</div>
+        <div class="involved-title">Corporate</div>
+        <div class="involved-desc">Partner with us. Charity of the year, payroll giving.</div>
+        <div class="involved-link">PARTNER WITH US →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Bringing Hope NI</h3>
+        <p>Practical support for cancer patients and their families across Northern Ireland.</p>
+        <div class="footer-contact">
+          374 Woodstock Road, Belfast BT6 9DQ<br>
+          <a href="tel:02890450244">02890 450 244</a><br>
+          <a href="mailto:info@bringinghopeni.org">info@bringinghopeni.org</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="about.html">Our story</a></li>
+          <li><a href="hopefield.html">Hopefield House</a></li>
+          <li><a href="get-involved.html#corporate">Corporate partners</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="get-support.html">Apply for support</a></li>
+          <li><a href="referrer-portal.html">Clinical referrer portal</a></li>
+          <li><a href="get-support.html#hub">Support hub</a></li>
+          <li><a href="contact.html">Speak to someone</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Give</h4>
+        <ul>
+          <li><a href="get-involved.html#donate">Donate</a></li>
+          <li><a href="get-involved.html#events">Fundraising events</a></li>
+          <li><a href="get-involved.html#wills">Gifts in Wills</a></li>
+          <li><a href="https://www.charity.ebay.co.uk/charity/i/Bringing-Hope/383416">Charity shop</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Bringing Hope to People with Cancer · Registered NI Charity NIC102576</div>
+      <div class="socials">
+        <a href="https://www.instagram.com/bringinghopeni/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07c-1.28.06-2.15.27-2.91.56-.79.31-1.46.72-2.13 1.39A5.9 5.9 0 0 0 .63 4.15c-.3.76-.5 1.63-.56 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.27 2.15.56 2.91.31.79.72 1.46 1.39 2.13a5.9 5.9 0 0 0 2.13 1.39c.76.3 1.63.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.28-.06 2.15-.27 2.91-.56a5.9 5.9 0 0 0 2.13-1.39 5.9 5.9 0 0 0 1.39-2.13c.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.27-2.15-.56-2.91a5.9 5.9 0 0 0-1.39-2.13A5.9 5.9 0 0 0 19.85.63c-.76-.3-1.63-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
+        <a href="https://www.facebook.com/BringingHopeToPeopleWithCancerNI" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.27h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg></a>
+        <a href="https://www.youtube.com" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8c.3 1 1.1 1.8 2.1 2.1 1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+      </div>
+      <div class="legal-links">
+        <a href="#privacy">Privacy</a>
+        <a href="#cookies">Cookies</a>
+        <a href="#accessibility">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

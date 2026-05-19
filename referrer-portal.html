@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinical Referrer Portal — Bringing Hope NI</title>
+<meta name="description" content="Secure portal for healthcare professionals to refer cancer patients in Northern Ireland for practical support.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.portal-page { min-height: 100vh; display: flex; flex-direction: column; background: var(--cream); }
+.portal-page .site-header { background: var(--white); }
+.portal-page main { flex-grow: 1; }
+
+.demo-controls {
+  position: fixed;
+  bottom: 16px; right: 16px;
+  background: var(--teal-ink);
+  color: var(--cream);
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-family: 'Manrope', sans-serif;
+  z-index: 100;
+  box-shadow: var(--shadow-lift);
+  max-width: 240px;
+  line-height: 1.4;
+}
+.demo-controls strong { color: var(--yellow); display: block; margin-bottom: 6px; letter-spacing: 0.06em; text-transform: uppercase; font-size: 10px; }
+.demo-controls button {
+  background: var(--yellow);
+  color: var(--teal-ink);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  margin-right: 4px;
+}
+.demo-controls button:hover { background: #e8cd00; }
+
+.view { display: none; }
+.view.active { display: block; }
+
+/* Two-column dashboard */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 28px;
+  margin-top: 32px;
+}
+.stats-block {
+  background: var(--teal-ink);
+  color: var(--cream);
+  border-radius: var(--rad);
+  padding: 32px;
+}
+.stats-block h4 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin-bottom: 24px;
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(250, 246, 238, 0.12);
+  font-size: 14px;
+}
+.stat-row:last-child { border-bottom: none; }
+.stat-row strong {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 24px;
+  color: var(--yellow);
+}
+
+.help-block {
+  background: var(--white);
+  border-radius: var(--rad);
+  padding: 32px;
+  margin-top: 28px;
+  border: 1px solid var(--grey-soft);
+}
+.help-block h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.help-block p { font-size: 14px; color: var(--grey-mid); line-height: 1.55; margin-bottom: 14px; }
+.help-block a { color: var(--teal); font-weight: 600; font-size: 14px; }
+
+/* Referral form */
+.form-section-title {
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--teal);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 32px 0 18px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--yellow);
+  display: inline-block;
+}
+.form-section-title:first-of-type { margin-top: 0; }
+.category-radio {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.category-radio label {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--white);
+  border: 1.5px solid var(--grey-soft);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all .2s;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--teal-ink);
+}
+.category-radio label:hover { border-color: var(--teal); }
+.category-radio input[type="radio"] {
+  width: 20px; height: 20px;
+  margin-top: 2px;
+  accent-color: var(--teal);
+  flex-shrink: 0;
+}
+.category-radio .cat-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--teal);
+  margin-right: 4px;
+}
+.category-radio .cat-desc {
+  display: block;
+  font-size: 13px;
+  color: var(--grey-mid);
+  font-weight: 400;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+.form-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--grey-soft);
+}
+
+.identity-banner {
+  background: var(--yellow-soft);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 28px;
+  font-size: 13px;
+  color: var(--teal-deep);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.identity-banner .check {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body class="portal-page">
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-mark"></span>Bringing Hope NI</a>
+    <nav class="primary">
+      <a href="get-support.html">← Back to main site</a>
+    </nav>
+    <div class="header-cta">
+      <span style="font-size: 12px; color: var(--grey-mid); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;">Clinical Referrer Portal</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ── VIEW 1: SIGNED OUT ────────────────────────────── -->
+<div id="view-signin" class="view active">
+  <div class="portal-wrap">
+    <div class="portal-card">
+      <div class="lock-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h1>Clinical Referrer Portal</h1>
+      <p class="lede">Sign in with your work Microsoft account to refer a patient directly into our support scheme. Approved referrers only.</p>
+
+      <button id="signin-btn" class="btn btn-microsoft btn-full">
+        <svg viewBox="0 0 23 23" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="10" height="10" fill="#f25022"/>
+          <rect x="12" y="1" width="10" height="10" fill="#7fba00"/>
+          <rect x="1" y="12" width="10" height="10" fill="#00a4ef"/>
+          <rect x="12" y="12" width="10" height="10" fill="#ffb900"/>
+        </svg>
+        Sign in with Microsoft
+      </button>
+
+      <div class="or-divider">Not an approved referrer?</div>
+
+      <a href="get-support.html" class="btn btn-ghost btn-full">Use the standard referral form</a>
+
+      <div class="small-link">
+        Need access to the portal?<br>
+        Contact <a href="mailto:info@bringinghopeni.org">info@bringinghopeni.org</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── VIEW 2: DASHBOARD ─────────────────────────────── -->
+<div id="view-dashboard" class="view">
+  <div class="portal-dashboard">
+    <div class="portal-topbar">
+      <div>
+        <div style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey-mid); font-weight: 600; margin-bottom: 4px;">Bringing Hope NI · Referrer Portal</div>
+        <div style="font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500;">Dashboard</div>
+      </div>
+      <div class="portal-user">
+        <div class="user-avatar">SM</div>
+        <div class="user-info">
+          <strong>Dr. Sarah McGuiness</strong>
+          <span>Belfast City Hospital · sarah.mcguiness@belfasttrust.hscni.net</span>
+        </div>
+        <button class="signout-btn" onclick="setView('signin')">Sign out</button>
+      </div>
+    </div>
+
+    <div class="welcome-block">
+      <div>
+        <h2>Welcome back, <em>Sarah.</em></h2>
+        <p>You're signed in as an approved referrer for Belfast Health and Social Care Trust.</p>
+      </div>
+      <button class="btn btn-primary btn-large" onclick="setView('form')">+ New patient referral</button>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="referrals-section">
+        <h3>Recent referrals</h3>
+        <div class="subtitle">Showing your last 5 referrals</div>
+        <table class="referrals-table">
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Submitted</th>
+              <th>Category</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>A. Doherty</strong></td>
+              <td>Today, 11:42</td>
+              <td>Category B</td>
+              <td><span class="pill pill-assigned">Voucher sent</span></td>
+            </tr>
+            <tr>
+              <td><strong>P. Kennedy</strong></td>
+              <td>14 May 2026</td>
+              <td>Category C</td>
+              <td><span class="pill pill-accessed">Accessed</span></td>
+            </tr>
+            <tr>
+              <td><strong>M. Brennan</strong></td>
+              <td>09 May 2026</td>
+              <td>Category A</td>
+              <td><span class="pill pill-accessed">Accessed</span></td>
+            </tr>
+            <tr>
+              <td><strong>L. Hughes</strong></td>
+              <td>02 May 2026</td>
+              <td>Category B</td>
+              <td><span class="pill pill-expired">Link expired</span></td>
+            </tr>
+            <tr>
+              <td><strong>R. Quinn</strong></td>
+              <td>28 Apr 2026</td>
+              <td>Category C</td>
+              <td><span class="pill pill-accessed">Accessed</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <div class="stats-block">
+          <h4>Your impact</h4>
+          <div class="stat-row"><span>Referrals this month</span><strong>4</strong></div>
+          <div class="stat-row"><span>Referrals all-time</span><strong>27</strong></div>
+          <div class="stat-row"><span>Total value to patients</span><strong>£2,650</strong></div>
+        </div>
+        <div class="help-block">
+          <h4>Need help?</h4>
+          <p>If a patient hasn't received their voucher, or you need to update a referral, contact us directly.</p>
+          <a href="mailto:info@bringinghopeni.org">info@bringinghopeni.org →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── VIEW 3: REFERRAL FORM ─────────────────────────── -->
+<div id="view-form" class="view">
+  <div class="portal-dashboard">
+    <div class="portal-topbar">
+      <div>
+        <div style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey-mid); font-weight: 600; margin-bottom: 4px;">New referral</div>
+        <div style="font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500;">Refer a patient</div>
+      </div>
+      <button class="signout-btn" onclick="setView('dashboard')">← Back to dashboard</button>
+    </div>
+
+    <div class="referral-form-panel">
+      <h2>Patient details</h2>
+      <p class="form-intro">As an approved referrer, your sign-in is your verification — no evidence upload needed, and your patient skips the review queue.</p>
+
+      <div class="identity-banner">
+        <div class="check">✓</div>
+        <div>
+          <strong>You're signed in as Sarah McGuiness</strong><br>
+          Referrer details will be attached automatically. The patient does not see your identity.
+        </div>
+      </div>
+
+      <form id="referral-form" onsubmit="event.preventDefault(); setView('success');">
+
+        <div class="form-section-title">Patient identity</div>
+
+        <div class="form-row two-col">
+          <div>
+            <label>First name <span class="required">*</span></label>
+            <input type="text" required>
+          </div>
+          <div>
+            <label>Surname <span class="required">*</span></label>
+            <input type="text" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Date of birth <span class="required">*</span></label>
+          <div style="display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 10px;">
+            <select required>
+              <option value="">Day</option>
+              <option>1</option><option>2</option><option>3</option><option>...</option>
+            </select>
+            <select required>
+              <option value="">Month</option>
+              <option>January</option><option>February</option><option>March</option><option>...</option>
+            </select>
+            <select required>
+              <option value="">Year</option>
+              <option>1960</option><option>1965</option><option>1970</option><option>...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-section-title">Contact</div>
+
+        <div class="form-row two-col">
+          <div>
+            <label>Phone number <span class="required">*</span></label>
+            <input type="tel" placeholder="07XXX XXXXXX" required>
+          </div>
+          <div>
+            <label>Email address <span class="required">*</span></label>
+            <input type="email" placeholder="patient@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-row two-col">
+          <div>
+            <label>House / flat number <span class="required">*</span></label>
+            <input type="text" required>
+          </div>
+          <div>
+            <label>Postcode <span class="required">*</span></label>
+            <input type="text" placeholder="BT1 1AA" required>
+            <div class="form-help">Must be a Northern Ireland postcode (BT prefix)</div>
+          </div>
+        </div>
+
+        <div class="form-section-title">Support level</div>
+
+        <div class="form-row">
+          <label>Means-test category <span class="required">*</span></label>
+          <div class="category-radio">
+            <label>
+              <input type="radio" name="category" value="A" required>
+              <div>
+                <span class="cat-letter">A</span> — Some financial resources, additional hardship from treatment costs
+                <span class="cat-desc">£50 voucher. Patient has income but is feeling the squeeze from out-of-pocket treatment expenses.</span>
+              </div>
+            </label>
+            <label>
+              <input type="radio" name="category" value="B">
+              <div>
+                <span class="cat-letter">B</span> — Low income or state benefits, significant financial strain
+                <span class="cat-desc">£100 voucher. Patient is on benefits or low income and treatment is creating real difficulty.</span>
+              </div>
+            </label>
+            <label>
+              <input type="radio" name="category" value="C">
+              <div>
+                <span class="cat-letter">C</span> — Severe financial hardship or compounding vulnerabilities
+                <span class="cat-desc">£150 voucher. Patient may be relying on emergency support or facing multiple compounding factors.</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-top: 28px;">
+          <div class="form-check">
+            <input type="checkbox" id="consent" required>
+            <label for="consent" style="text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--teal-ink); font-weight: 400; margin: 0;">
+              I confirm the patient has been informed that their details will be shared with Bringing Hope NI for the purpose of receiving grocery support, and has consented to this referral.
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-large">Submit referral →</button>
+          <button type="button" class="btn btn-ghost btn-large" onclick="setView('dashboard')">Cancel</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ── VIEW 4: SUCCESS ───────────────────────────────── -->
+<div id="view-success" class="view">
+  <div class="portal-wrap">
+    <div class="portal-card">
+      <div class="success-icon">✓</div>
+      <h1 style="font-size: 28px;">Referral submitted.</h1>
+      <p class="lede">
+        We've received your referral and have already issued a voucher to the patient's email address. They will receive it within the next few minutes.
+      </p>
+      <div style="background: var(--cream); border-radius: 10px; padding: 18px; text-align: left; font-size: 13px; color: var(--teal-ink); margin-bottom: 28px; line-height: 1.6;">
+        <strong style="display: block; margin-bottom: 6px; color: var(--teal-deep); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;">What happens next</strong>
+        Patient receives the redemption link by email. They have 30 days to click it. We send a reminder at 14 days. You'll see this referral appear on your dashboard.
+      </div>
+      <div style="display: grid; gap: 12px;">
+        <button class="btn btn-primary btn-full" onclick="setView('form')">Refer another patient</button>
+        <button class="btn btn-ghost btn-full" onclick="setView('dashboard')">Back to dashboard</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- Demo controls (remove for production) -->
+<div class="demo-controls">
+  <strong>Prototype demo</strong>
+  In production this flow is gated by MSAL sign-in. For previewing the views:
+  <div>
+    <button onclick="setView('signin')">Sign in</button>
+    <button onclick="setView('dashboard')">Dashboard</button>
+    <button onclick="setView('form')">Form</button>
+    <button onclick="setView('success')">Success</button>
+  </div>
+</div>
+
+<script>
+function setView(viewName) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + viewName).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('signin-btn').addEventListener('click', () => {
+  // Production: kicks off MSAL PKCE flow
+  // Demo: jump to dashboard
+  setView('dashboard');
+});
+
+/* ────────────────────────────────────────────────────────
+   PRODUCTION MSAL CONFIGURATION (uncomment for live build)
+   ────────────────────────────────────────────────────────
+
+   import { PublicClientApplication } from "@azure/msal-browser";
+
+   const msalConfig = {
+     auth: {
+       clientId: "<APP_REGISTRATION_CLIENT_ID>",
+       authority: "https://login.microsoftonline.com/common",   // multi-tenant — accepts any work account
+       redirectUri: window.location.origin + "/referrer-portal"
+     },
+     cache: {
+       cacheLocation: "sessionStorage",
+       storeAuthStateInCookie: false
+     }
+   };
+
+   const msalInstance = new PublicClientApplication(msalConfig);
+   await msalInstance.initialize();
+
+   const loginRequest = { scopes: ["User.Read"] };
+
+   async function signIn() {
+     const result = await msalInstance.loginPopup(loginRequest);
+     msalInstance.setActiveAccount(result.account);
+     await loadDashboard(result.accessToken, result.account);
+   }
+
+   async function submitReferral(formData) {
+     const account = msalInstance.getActiveAccount();
+     const tokenResp = await msalInstance.acquireTokenSilent({ ...loginRequest, account });
+
+     const response = await fetch("<FLOW_A2_HTTP_TRIGGER_URL>", {
+       method: "POST",
+       headers: {
+         "Authorization": "Bearer " + tokenResp.accessToken,
+         "Content-Type": "application/json"
+       },
+       body: JSON.stringify({
+         patient: formData,
+         referrerEmail: account.username   // verified server-side against Verified Referrers list
+       })
+     });
+
+     if (!response.ok) throw new Error(await response.text());
+     return response.json();
+   }
+   ──────────────────────────────────────────────────────── */
+</script>
+
+</body>
+</html>

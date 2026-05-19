@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Involved — Bringing Hope NI</title>
+<meta name="description" content="Donate, fundraise, leave a gift in your will, or partner with us as a business. Every contribution stays in Northern Ireland.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.give-hub {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 60px;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 80px 32px;
+  align-items: flex-start;
+}
+.give-nav {
+  position: sticky;
+  top: 110px;
+}
+.give-nav-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--grey-mid);
+  margin-bottom: 18px;
+}
+.give-nav ul { list-style: none; }
+.give-nav li { margin-bottom: 4px; }
+.give-nav a {
+  display: block;
+  padding: 10px 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--teal-ink);
+  border-left: 2px solid transparent;
+  padding-left: 16px;
+  transition: all .2s;
+}
+.give-nav a:hover, .give-nav a.active {
+  color: var(--teal);
+  border-left-color: var(--yellow);
+}
+
+.give-section {
+  padding-bottom: 80px;
+  margin-bottom: 80px;
+  border-bottom: 1px solid var(--grey-soft);
+}
+.give-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.give-section h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: clamp(32px, 4.5vw, 48px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  color: var(--teal-ink);
+}
+.give-section h2 em { font-style: italic; color: var(--teal); }
+.give-section .section-eyebrow { margin-bottom: 16px; }
+.give-section .lede {
+  font-size: 18px;
+  color: var(--grey-mid);
+  line-height: 1.65;
+  margin-bottom: 36px;
+  max-width: 640px;
+}
+
+.donate-amounts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.donate-amount {
+  padding: 24px 16px;
+  background: var(--white);
+  border: 2px solid var(--grey-soft);
+  border-radius: var(--rad);
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s;
+}
+.donate-amount:hover { border-color: var(--teal); transform: translateY(-2px); }
+.donate-amount.featured { border-color: var(--teal); background: var(--cream); }
+.donate-amount-value {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--teal-ink);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.donate-amount-label {
+  font-size: 12px;
+  color: var(--grey-mid);
+  line-height: 1.4;
+}
+.donate-toggle {
+  display: inline-flex;
+  background: var(--cream);
+  padding: 4px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+}
+.donate-toggle button {
+  padding: 8px 20px;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 100px;
+  cursor: pointer;
+  color: var(--grey-mid);
+  transition: all .2s;
+}
+.donate-toggle button.active { background: var(--teal); color: var(--white); }
+
+.event-row {
+  display: grid;
+  grid-template-columns: 220px 1fr auto;
+  gap: 32px;
+  padding: 28px;
+  background: var(--white);
+  border-radius: var(--rad);
+  border: 1px solid var(--grey-soft);
+  margin-bottom: 16px;
+  align-items: center;
+  transition: all .2s;
+}
+.event-row:hover { border-color: var(--teal); }
+.event-visual {
+  aspect-ratio: 4/3;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.event-visual.skydive { background: linear-gradient(135deg, #87ceeb 0%, #0087af 100%); }
+.event-visual.splash { background: linear-gradient(135deg, #0087af 0%, #062b39 100%); }
+.event-visual.custom { background: linear-gradient(135deg, #f6db06 0%, #faf6ee 100%); }
+.event-visual::after {
+  content: '';
+  position: absolute;
+  bottom: 12px; right: 12px;
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+  backdrop-filter: blur(4px);
+}
+.event-title {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.event-meta {
+  font-size: 13px;
+  color: var(--grey-mid);
+  margin-bottom: 12px;
+  display: flex;
+  gap: 16px;
+}
+.event-meta strong { color: var(--teal); font-weight: 600; }
+.event-desc { font-size: 14px; color: var(--teal-ink); line-height: 1.55; max-width: 480px; }
+
+.will-types {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 32px 0;
+}
+.will-type {
+  padding: 28px 24px;
+  background: var(--cream);
+  border-radius: var(--rad);
+}
+.will-type-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.will-type-desc { font-size: 14px; color: var(--teal-ink); line-height: 1.55; }
+
+.partner-band {
+  background: var(--teal-ink);
+  color: var(--cream);
+  border-radius: var(--rad);
+  padding: 40px;
+  margin-top: 32px;
+}
+.partner-band h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--yellow);
+}
+.partner-band p {
+  font-size: 15px;
+  opacity: 0.85;
+  margin-bottom: 6px;
+  line-height: 1.55;
+}
+.partner-band a { color: var(--yellow); text-decoration: underline; }
+
+.corporate-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 32px 0;
+}
+.corp-tier {
+  padding: 32px 24px;
+  background: var(--white);
+  border-radius: var(--rad);
+  border: 1px solid var(--grey-soft);
+}
+.corp-tier-name {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.corp-tier-tag {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.corp-tier-desc { font-size: 14px; color: var(--grey-mid); line-height: 1.55; }
+
+@media (max-width: 900px) {
+  .give-hub { grid-template-columns: 1fr; gap: 30px; padding: 50px 20px; }
+  .give-nav { position: static; }
+  .give-nav ul { display: flex; gap: 8px; flex-wrap: wrap; }
+  .give-nav li { margin: 0; }
+  .give-nav a { padding: 8px 14px; border-left: none; border-radius: 100px; background: var(--cream-warm); }
+  .give-nav a.active { background: var(--teal); color: var(--white); }
+  .donate-amounts { grid-template-columns: repeat(2, 1fr); }
+  .event-row { grid-template-columns: 1fr; gap: 16px; }
+  .event-visual { aspect-ratio: 16/9; }
+  .will-types, .corporate-tiers { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="announcement editable-marker">
+  Skydive 2026 places now open — £99 to register, raise £500 for Northern Ireland families
+  <a href="#events">sign up</a>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-mark"></span>Bringing Hope NI</a>
+    <nav class="primary">
+      <a href="about.html">About</a>
+      <a href="get-support.html">Get Support</a>
+      <a href="hopefield.html">Hopefield House</a>
+      <a href="get-involved.html" class="active">Get Involved</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a href="get-support.html" class="btn btn-ghost">Get Support</a>
+      <a href="#donate" class="btn btn-yellow">Donate</a>
+    </div>
+    <button class="mobile-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow">Get involved</div>
+    <h1>Four ways to <em>help us help more families.</em></h1>
+    <p class="lede">Every pound, every event place, every will and every partnership stays in Northern Ireland — funding the small, practical things that matter most.</p>
+  </div>
+</section>
+
+<div class="give-hub">
+  <aside class="give-nav">
+    <div class="give-nav-title">Ways to give</div>
+    <ul>
+      <li><a href="#donate" class="active">Donate</a></li>
+      <li><a href="#events">Events &amp; fundraising</a></li>
+      <li><a href="#wills">Gifts in Wills</a></li>
+      <li><a href="#corporate">Corporate partnerships</a></li>
+    </ul>
+  </aside>
+
+  <main>
+
+    <section id="donate" class="give-section">
+      <div class="section-eyebrow">Donate</div>
+      <h2>Give once or monthly. <em>100% stays in Northern Ireland.</em></h2>
+      <p class="lede">Donations are our largest single source of funding. Every pound goes directly into financial assistance, Hopefield stays, counselling and the day-to-day support that helps families through cancer.</p>
+
+      <div class="donate-toggle">
+        <button class="active">Monthly</button>
+        <button>One-off</button>
+      </div>
+
+      <div class="donate-amounts">
+        <div class="donate-amount">
+          <div class="donate-amount-value">£5</div>
+          <div class="donate-amount-label">A month of small things</div>
+        </div>
+        <div class="donate-amount featured">
+          <div class="donate-amount-value">£10</div>
+          <div class="donate-amount-label">Most popular</div>
+        </div>
+        <div class="donate-amount">
+          <div class="donate-amount-value">£25</div>
+          <div class="donate-amount-label">A family's grocery shop</div>
+        </div>
+        <div class="donate-amount">
+          <div class="donate-amount-value">Other</div>
+          <div class="donate-amount-label">Choose your amount</div>
+        </div>
+      </div>
+
+      <a href="https://bringinghope.enthuse.com/cp/5391a" class="btn btn-primary btn-large">Donate now via Enthuse →</a>
+
+      <div class="partner-band" style="margin-top: 36px;">
+        <h3>Tax-efficient giving</h3>
+        <p>If you're a UK taxpayer, Gift Aid lets us claim an extra 25p for every £1 you give — at no cost to you. Just tick the box when you donate via Enthuse.</p>
+        <p>For higher-rate taxpayers, you can also reclaim the difference on your Self Assessment.</p>
+      </div>
+    </section>
+
+    <section id="events" class="give-section">
+      <div class="section-eyebrow">Events &amp; fundraising</div>
+      <h2>Jump out of a plane, run a marathon, <em>or invent your own.</em></h2>
+      <p class="lede">We're always up for a good idea, however offbeat. If you want to fundraise for us, we'll help with materials, sponsorship pages and shout-outs on our channels.</p>
+
+      <div class="event-row">
+        <div class="event-visual skydive"></div>
+        <div>
+          <div class="event-title">Charity Skydive 2026</div>
+          <div class="event-meta">
+            <span><strong>£99</strong> to register</span>
+            <span><strong>£500</strong> minimum raised</span>
+            <span>Movenis Airfield, Garvagh</span>
+          </div>
+          <div class="event-desc">A tandem skydive from 10,000ft over the Causeway Coast. Open to anyone over 16 — full training on the day. Places are limited.</div>
+        </div>
+        <a href="contact.html" class="btn btn-primary">Sign up →</a>
+      </div>
+
+      <div class="event-row">
+        <div class="event-visual splash"></div>
+        <div>
+          <div class="event-title">Santa Splash</div>
+          <div class="event-meta">
+            <span><strong>Free</strong> to register</span>
+            <span><strong>December 2026</strong></span>
+            <span>Helen's Bay</span>
+          </div>
+          <div class="event-desc">An annual Christmas dip in the Irish Sea — silly hats, brave hearts, raising funds for cancer families across NI. Whole families welcome.</div>
+        </div>
+        <a href="contact.html" class="btn btn-primary">Register interest →</a>
+      </div>
+
+      <div class="event-row">
+        <div class="event-visual custom"></div>
+        <div>
+          <div class="event-title">Run your own event</div>
+          <div class="event-meta">
+            <span><strong>Any size</strong></span>
+            <span>We provide materials &amp; support</span>
+          </div>
+          <div class="event-desc">Birthday fundraisers, head shaves, bake sales, golf days, sponsored silences — whatever your idea, we'd love to support it. Get in touch and we'll help you set up.</div>
+        </div>
+        <a href="contact.html" class="btn btn-primary">Start a fundraiser →</a>
+      </div>
+    </section>
+
+    <section id="wills" class="give-section">
+      <div class="section-eyebrow">Gifts in Wills</div>
+      <h2>Leave something <em>lasting</em> to Northern Ireland families.</h2>
+      <p class="lede">A gift in your will, of any size, can fund years of practical support for cancer patients here. Thanks to our partnership with Chambers Solicitors, we offer a free will-writing service to anyone considering leaving us a gift.</p>
+
+      <div class="will-types">
+        <div class="will-type">
+          <div class="will-type-title">Residuary gift</div>
+          <div class="will-type-desc">A percentage of whatever remains in your estate after other gifts and expenses are paid. Most flexible.</div>
+        </div>
+        <div class="will-type">
+          <div class="will-type-title">Pecuniary gift</div>
+          <div class="will-type-desc">A specific cash amount. Simple to set up, though its real value may change over time with inflation.</div>
+        </div>
+        <div class="will-type">
+          <div class="will-type-title">Specific gift</div>
+          <div class="will-type-desc">A particular item or asset — property, shares, a piece of jewellery. Can have meaningful associations.</div>
+        </div>
+      </div>
+
+      <div class="partner-band">
+        <h3>Free will-writing through Chambers Solicitors</h3>
+        <p>Anyone considering a gift to Bringing Hope can use our partner solicitors to write a simple will at no cost. There's no obligation on the size of gift — or to leave us anything at all.</p>
+        <p style="margin-top: 14px;">To arrange: <a href="contact.html">contact us</a> and we'll introduce you to Chambers Solicitors directly.</p>
+      </div>
+    </section>
+
+    <section id="corporate" class="give-section">
+      <div class="section-eyebrow">Corporate partnerships</div>
+      <h2>Partner with a local charity that <em>delivers locally.</em></h2>
+      <p class="lede">For Northern Ireland businesses, partnering with Bringing Hope means supporting your own community — visibly, measurably, and with real impact. We work flexibly with partners of every size.</p>
+
+      <div class="corporate-tiers">
+        <div class="corp-tier">
+          <div class="corp-tier-tag">Tier 1</div>
+          <div class="corp-tier-name">Charity of the Year</div>
+          <div class="corp-tier-desc">Become our headline corporate partner. Full year of joint activity, fundraising events, staff engagement and brand alignment with one of NI's most respected cancer charities.</div>
+        </div>
+        <div class="corp-tier">
+          <div class="corp-tier-tag">Tier 2</div>
+          <div class="corp-tier-name">Payroll giving</div>
+          <div class="corp-tier-desc">Let your team donate tax-efficiently directly from their salaries. We provide all materials and onboarding — minimal admin on your side.</div>
+        </div>
+        <div class="corp-tier">
+          <div class="corp-tier-tag">Tier 3</div>
+          <div class="corp-tier-name">Sponsorship &amp; events</div>
+          <div class="corp-tier-desc">Sponsor an event, donate goods or services in kind, or host a fundraising day with your staff. Flexible, one-off engagement.</div>
+        </div>
+      </div>
+
+      <a href="contact.html" class="btn btn-primary btn-large">Get in touch about partnerships →</a>
+    </section>
+
+  </main>
+</div>
+
+<section class="section" style="background: var(--teal-ink); color: var(--cream); text-align: center;">
+  <div class="section-inner" style="max-width: 720px;">
+    <h2 style="font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(32px, 4.5vw, 48px); letter-spacing: -0.02em; margin-bottom: 24px;">Not sure where to start?</h2>
+    <p style="font-size: 18px; line-height: 1.6; opacity: 0.85; margin-bottom: 36px;">Get in touch and we'll find the right fit — whether that's a one-off donation, a corporate partnership, or anything in between.</p>
+    <a href="contact.html" class="btn btn-yellow btn-large">Talk to us →</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Bringing Hope NI</h3>
+        <p>Practical support for cancer patients and their families across Northern Ireland.</p>
+        <div class="footer-contact">
+          374 Woodstock Road, Belfast BT6 9DQ<br>
+          <a href="tel:02890450244">02890 450 244</a><br>
+          <a href="mailto:info@bringinghopeni.org">info@bringinghopeni.org</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="about.html">Our story</a></li>
+          <li><a href="hopefield.html">Hopefield House</a></li>
+          <li><a href="get-involved.html#corporate">Corporate partners</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="get-support.html">Apply for support</a></li>
+          <li><a href="referrer-portal.html">Clinical referrer portal</a></li>
+          <li><a href="get-support.html#hub">Support hub</a></li>
+          <li><a href="contact.html">Speak to someone</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Give</h4>
+        <ul>
+          <li><a href="get-involved.html#donate">Donate</a></li>
+          <li><a href="get-involved.html#events">Fundraising events</a></li>
+          <li><a href="get-involved.html#wills">Gifts in Wills</a></li>
+          <li><a href="https://www.charity.ebay.co.uk/charity/i/Bringing-Hope/383416">Charity shop</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Bringing Hope to People with Cancer · Registered NI Charity NIC102576</div>
+      <div class="socials">
+        <a href="https://www.instagram.com/bringinghopeni/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07c-1.28.06-2.15.27-2.91.56-.79.31-1.46.72-2.13 1.39A5.9 5.9 0 0 0 .63 4.15c-.3.76-.5 1.63-.56 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.27 2.15.56 2.91.31.79.72 1.46 1.39 2.13a5.9 5.9 0 0 0 2.13 1.39c.76.3 1.63.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.28-.06 2.15-.27 2.91-.56a5.9 5.9 0 0 0 2.13-1.39 5.9 5.9 0 0 0 1.39-2.13c.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.27-2.15-.56-2.91a5.9 5.9 0 0 0-1.39-2.13A5.9 5.9 0 0 0 19.85.63c-.76-.3-1.63-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
+        <a href="https://www.facebook.com/BringingHopeToPeopleWithCancerNI" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.27h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg></a>
+        <a href="https://www.youtube.com" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8c.3 1 1.1 1.8 2.1 2.1 1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+      </div>
+      <div class="legal-links">
+        <a href="#privacy">Privacy</a>
+        <a href="#cookies">Cookies</a>
+        <a href="#accessibility">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

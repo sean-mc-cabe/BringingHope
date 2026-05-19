@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hopefield House — Bringing Hope NI</title>
+<meta name="description" content="Hopefield House is a three-bedroom respite home in Portrush, given free of charge to cancer patients and their families across Northern Ireland.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.hopefield-hero {
+  padding: 70px 32px 0;
+  background: var(--cream);
+}
+.hopefield-hero-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+.hopefield-hero .eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.hopefield-hero .eyebrow::before {
+  content: ''; width: 32px; height: 2px; background: var(--yellow);
+}
+.hopefield-hero h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: clamp(40px, 5.5vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--teal-ink);
+  max-width: 900px;
+  margin-bottom: 24px;
+}
+.hopefield-hero h1 em { font-style: italic; color: var(--teal); }
+.hopefield-hero p.lede {
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--grey-mid);
+  max-width: 680px;
+  margin-bottom: 60px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 220px 220px;
+  gap: 12px;
+  margin-bottom: 80px;
+}
+.gallery-item {
+  border-radius: var(--rad);
+  position: relative;
+  overflow: hidden;
+}
+.gallery-item:nth-child(1) { grid-row: span 2; }
+.gallery-item.beach { background: linear-gradient(135deg, #87ceeb 0%, #0087af 60%, #00566f 100%); }
+.gallery-item.beach::after {
+  content: 'The beach';
+  position: absolute;
+  bottom: 20px; left: 24px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--white);
+}
+.gallery-item.house-1 { background: linear-gradient(135deg, #f6db06 0%, #ffe97a 50%, #faf6ee 100%); }
+.gallery-item.house-1::after {
+  content: 'Lounge';
+  position: absolute;
+  bottom: 12px; left: 18px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--teal-deep);
+}
+.gallery-item.house-2 { background: linear-gradient(135deg, #faf6ee 0%, #d4c89e 100%); }
+.gallery-item.house-2::after {
+  content: 'Kitchen';
+  position: absolute;
+  bottom: 12px; left: 18px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--teal-deep);
+}
+.gallery-item.house-3 { background: linear-gradient(135deg, #00566f 0%, #062b39 100%); }
+.gallery-item.house-3::after {
+  content: 'Bedroom';
+  position: absolute;
+  bottom: 12px; left: 18px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--cream);
+}
+.gallery-item.house-4 { background: linear-gradient(135deg, #f4ecd9 0%, #f6db06 80%); }
+.gallery-item.house-4::after {
+  content: 'Garden';
+  position: absolute;
+  bottom: 12px; left: 18px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--teal-deep);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  align-items: flex-start;
+}
+.detail-item {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--grey-soft);
+}
+.detail-item:last-child { border-bottom: none; }
+.detail-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grey-mid);
+  margin-bottom: 6px;
+}
+.detail-value {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--teal-ink);
+  line-height: 1.3;
+}
+
+.included-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 32px;
+  margin-top: 40px;
+}
+.included-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.included-check {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--teal-deep);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.included-text {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--teal-ink);
+}
+
+.map-band {
+  background: var(--teal-ink);
+  color: var(--cream);
+  padding: 100px 32px;
+}
+.map-band-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.map-visual {
+  aspect-ratio: 4/3;
+  border-radius: var(--rad);
+  background: linear-gradient(135deg, #87ceeb 0%, #0087af 50%, #00566f 100%);
+  position: relative;
+  overflow: hidden;
+}
+.map-visual::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 60%, rgba(244, 236, 217, 0.3) 0%, transparent 40%),
+    radial-gradient(ellipse at 70% 80%, rgba(244, 236, 217, 0.2) 0%, transparent 35%);
+}
+.map-pin {
+  position: absolute;
+  top: 40%; left: 45%;
+  width: 32px; height: 32px;
+  background: var(--yellow);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.map-pin::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  background: var(--teal-ink);
+  border-radius: 50%;
+}
+.map-band h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: clamp(32px, 4.5vw, 48px);
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+.map-band h2 em { font-style: italic; color: var(--yellow); }
+.map-band p { font-size: 17px; line-height: 1.65; opacity: 0.85; margin-bottom: 14px; }
+.location-stats {
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(250, 246, 238, 0.15);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.location-stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--yellow);
+  line-height: 1;
+}
+.location-stat-label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+@media (max-width: 900px) {
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 160px 160px 160px; }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+  .details-grid { grid-template-columns: 1fr; gap: 30px; }
+  .included-list { grid-template-columns: 1fr; }
+  .map-band-inner { grid-template-columns: 1fr; gap: 40px; }
+  .location-stats { grid-template-columns: 1fr; gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="announcement editable-marker">
+  Hopefield House respite stays now booking for spring 2026 —
+  <a href="#apply">apply for a stay</a>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-mark"></span>Bringing Hope NI</a>
+    <nav class="primary">
+      <a href="about.html">About</a>
+      <a href="get-support.html">Get Support</a>
+      <a href="hopefield.html" class="active">Hopefield House</a>
+      <a href="get-involved.html">Get Involved</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a href="get-support.html" class="btn btn-ghost">Get Support</a>
+      <a href="get-involved.html#donate" class="btn btn-yellow">Donate</a>
+    </div>
+    <button class="mobile-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<section class="hopefield-hero">
+  <div class="hopefield-hero-inner">
+    <div class="eyebrow">Hopefield House · Portrush</div>
+    <h1>A respite haven, <em>three minutes from the sea.</em></h1>
+    <p class="lede">A three-bedroom home on Northern Ireland's North Coast, given free of charge to cancer patients and their families. Sometimes the most healing thing is a few days away from everything.</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item beach"></div>
+      <div class="gallery-item house-1"></div>
+      <div class="gallery-item house-2"></div>
+      <div class="gallery-item house-3"></div>
+      <div class="gallery-item house-4"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 80px;">
+  <div class="section-inner">
+    <div class="details-grid">
+      <div>
+        <div class="section-eyebrow">The house</div>
+        <h2 class="section-heading" style="font-size: clamp(32px, 4.5vw, 46px);">A home, not a hotel.</h2>
+
+        <div class="detail-item">
+          <div class="detail-label">Bedrooms</div>
+          <div class="detail-value">3 bedrooms, sleeps up to 6</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Location</div>
+          <div class="detail-value">Portrush, Co. Antrim</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">To the beach</div>
+          <div class="detail-value">3 minutes on foot</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Stay length</div>
+          <div class="detail-value">Short breaks throughout the year</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Cost</div>
+          <div class="detail-value">Free of charge, in full</div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p style="font-size: 19px; color: var(--teal-ink);">When a member of your family is going through cancer treatment, life narrows around appointments, side effects and the daily fight to keep things together. Hopefield House is a deliberate break from all of that.</p>
+        <p>The beneficiary has private use of the house — it's yours for the duration of your stay. No reception desk, no shared spaces, no schedule. Just a quiet, well-kept home on one of the most beautiful stretches of coastline in Ireland, with the beach, Mussenden Temple, Dunluce Castle and the Giant's Causeway all within easy reach.</p>
+        <p>Various short stays are available throughout the year. We try to be as flexible as possible around treatment cycles, recovery, and the rhythm of family life.</p>
+
+        <h3>What's included</h3>
+        <div class="included-list">
+          <div class="included-item">
+            <div class="included-check">✓</div>
+            <div class="included-text">Full private use of the property</div>
+          </div>
+          <div class="included-item">
+            <div class="included-check">✓</div>
+            <div class="included-text">All utilities and heating</div>
+          </div>
+          <div class="included-item">
+            <div class="included-check">✓</div>
+            <div class="included-text">Bedding, towels, kitchen essentials</div>
+          </div>
+          <div class="included-item">
+            <div class="included-check">✓</div>
+            <div class="included-text">Wi-Fi and TV</div>
+          </div>
+          <div class="included-item">
+            <div class="included-check">✓</div>
+            <div class="included-text">Pet-friendly arrangements on request</div>
+          </div>
+          <div class="included-item">
+            <div class="included-check">✓</div>
+            <div class="included-text">No expectations — your stay is yours</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="map-band">
+  <div class="map-band-inner">
+    <div class="map-visual">
+      <div class="map-pin"></div>
+    </div>
+    <div>
+      <div style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--yellow); margin-bottom: 20px; font-weight: 600;">North Coast · Co. Antrim</div>
+      <h2>The <em>award-winning</em> beaches of Portrush, on your doorstep.</h2>
+      <p>Portrush is one of Northern Ireland's most loved seaside towns, with two Blue Flag beaches, a working harbour, and the dramatic North Coast just a few minutes' drive in either direction.</p>
+      <div class="location-stats">
+        <div>
+          <div class="location-stat-num">3min</div>
+          <div class="location-stat-label">To the beach</div>
+        </div>
+        <div>
+          <div class="location-stat-num">12min</div>
+          <div class="location-stat-label">To Giant's Causeway</div>
+        </div>
+        <div>
+          <div class="location-stat-num">1hr</div>
+          <div class="location-stat-label">From Belfast</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="apply" class="section" style="background: var(--cream-warm); text-align: center;">
+  <div class="section-inner" style="max-width: 720px;">
+    <div class="section-eyebrow">Apply for a stay</div>
+    <h2 class="section-heading" style="margin: 0 auto 24px;">Who can stay at Hopefield House?</h2>
+    <p style="font-size: 18px; line-height: 1.65; color: var(--teal-ink); margin: 0 auto 40px; max-width: 600px;">Cancer patients living in Northern Ireland, and their immediate families. You can apply directly, on behalf of a loved one, or be referred by a healthcare professional.</p>
+    <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+      <a href="get-support.html" class="btn btn-primary btn-large">Apply for a stay →</a>
+      <a href="contact.html" class="btn btn-ghost btn-large">Ask a question</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Bringing Hope NI</h3>
+        <p>Practical support for cancer patients and their families across Northern Ireland.</p>
+        <div class="footer-contact">
+          374 Woodstock Road, Belfast BT6 9DQ<br>
+          <a href="tel:02890450244">02890 450 244</a><br>
+          <a href="mailto:info@bringinghopeni.org">info@bringinghopeni.org</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="about.html">Our story</a></li>
+          <li><a href="hopefield.html">Hopefield House</a></li>
+          <li><a href="get-involved.html#corporate">Corporate partners</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="get-support.html">Apply for support</a></li>
+          <li><a href="referrer-portal.html">Clinical referrer portal</a></li>
+          <li><a href="get-support.html#hub">Support hub</a></li>
+          <li><a href="contact.html">Speak to someone</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Give</h4>
+        <ul>
+          <li><a href="get-involved.html#donate">Donate</a></li>
+          <li><a href="get-involved.html#events">Fundraising events</a></li>
+          <li><a href="get-involved.html#wills">Gifts in Wills</a></li>
+          <li><a href="https://www.charity.ebay.co.uk/charity/i/Bringing-Hope/383416">Charity shop</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Bringing Hope to People with Cancer · Registered NI Charity NIC102576</div>
+      <div class="socials">
+        <a href="https://www.instagram.com/bringinghopeni/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07c-1.28.06-2.15.27-2.91.56-.79.31-1.46.72-2.13 1.39A5.9 5.9 0 0 0 .63 4.15c-.3.76-.5 1.63-.56 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.27 2.15.56 2.91.31.79.72 1.46 1.39 2.13a5.9 5.9 0 0 0 2.13 1.39c.76.3 1.63.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.28-.06 2.15-.27 2.91-.56a5.9 5.9 0 0 0 2.13-1.39 5.9 5.9 0 0 0 1.39-2.13c.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.27-2.15-.56-2.91a5.9 5.9 0 0 0-1.39-2.13A5.9 5.9 0 0 0 19.85.63c-.76-.3-1.63-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
+        <a href="https://www.facebook.com/BringingHopeToPeopleWithCancerNI" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.27h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg></a>
+        <a href="https://www.youtube.com" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8c.3 1 1.1 1.8 2.1 2.1 1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+      </div>
+      <div class="legal-links">
+        <a href="#privacy">Privacy</a>
+        <a href="#cookies">Cookies</a>
+        <a href="#accessibility">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

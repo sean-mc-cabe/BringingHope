@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Bringing Hope NI</title>
+<meta name="description" content="Founded in 2006 by people brought together by personal experience, Bringing Hope provides practical support to cancer patients and their families across Northern Ireland.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  margin-top: 40px;
+}
+.story-visual {
+  aspect-ratio: 4/5;
+  border-radius: var(--rad);
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-deep) 100%);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lift);
+}
+.story-visual::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 30% 70%, rgba(246, 219, 6, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+}
+.story-visual .year-mark {
+  position: absolute;
+  top: 32px; left: 32px;
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--yellow);
+}
+.story-visual .year-num {
+  position: absolute;
+  bottom: 32px; left: 32px;
+  font-family: 'Fraunces', serif;
+  font-size: 96px;
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1;
+}
+
+.timeline {
+  margin-top: 60px;
+  border-left: 2px solid var(--grey-soft);
+  padding-left: 32px;
+}
+.timeline-item { padding-bottom: 36px; position: relative; }
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -41px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--yellow);
+  border: 3px solid var(--cream);
+}
+.timeline-year {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--teal);
+  margin-bottom: 6px;
+}
+.timeline-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.timeline-desc { font-size: 15px; color: var(--grey-mid); line-height: 1.6; max-width: 580px; }
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 60px;
+}
+.value-card {
+  padding: 36px 32px;
+  background: var(--white);
+  border-radius: var(--rad);
+  border: 1px solid var(--grey-soft);
+}
+.value-number {
+  font-family: 'Fraunces', serif;
+  font-size: 14px;
+  color: var(--teal);
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+.value-title {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.value-desc { font-size: 15px; color: var(--grey-mid); line-height: 1.6; }
+
+.recognition-band {
+  background: var(--cream-warm);
+  padding: 80px 32px;
+  text-align: center;
+}
+.recognition-band h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  color: var(--teal-ink);
+}
+.recognition-band p {
+  color: var(--grey-mid);
+  font-size: 17px;
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+.recognition-logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+.recognition-logo {
+  width: 180px; height: 80px;
+  background: var(--white);
+  border-radius: 10px;
+  border: 1px solid var(--grey-soft);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  color: var(--grey-mid);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .story-grid { grid-template-columns: 1fr; gap: 40px; }
+  .values-grid { grid-template-columns: 1fr; }
+  .timeline { padding-left: 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="announcement editable-marker">
+  Hopefield House respite stays now booking for spring 2026 —
+  <a href="get-support.html">apply for a stay</a>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-mark"></span>Bringing Hope NI</a>
+    <nav class="primary">
+      <a href="about.html" class="active">About</a>
+      <a href="get-support.html">Get Support</a>
+      <a href="hopefield.html">Hopefield House</a>
+      <a href="get-involved.html">Get Involved</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a href="get-support.html" class="btn btn-ghost">Get Support</a>
+      <a href="get-involved.html#donate" class="btn btn-yellow">Donate</a>
+    </div>
+    <button class="mobile-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow">About us · Since 2006</div>
+    <h1>We started with <em>people</em>, not policies.</h1>
+    <p class="lede">A group brought together by personal experience, with a simple conviction: the smallest, most practical things make the biggest difference when cancer touches a family.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="story-grid">
+      <div class="story-visual">
+        <div class="year-mark">Founded</div>
+        <div class="year-num">2006</div>
+      </div>
+      <div class="prose">
+        <h2 style="margin-top:0;">A charity built around lived experience.</h2>
+        <p>Bringing Hope was founded in July 2006 by people who knew, from their own lives, what it feels like to face cancer alongside someone you love. Treatment was one thing — but the real weight came in the small things. The bills that kept arriving. The petrol to get to appointments. The exhaustion that crept into everything.</p>
+        <p>We started small, and we've stayed close to the ground. Twenty years later, we're still doing the same thing: turning up with practical help for families across Northern Ireland, exactly when it matters most.</p>
+        <p>We're a multi-award-winning local charity, registered with the Charity Commission for Northern Ireland (NIC102576), based at 374 Woodstock Road in Belfast — drop in any time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: var(--white);">
+  <div class="section-inner">
+    <div class="section-eyebrow">Our timeline</div>
+    <h2 class="section-heading">Twenty years of <em>small, practical things.</em></h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2006</div>
+        <div class="timeline-title">Bringing Hope is founded</div>
+        <div class="timeline-desc">A group of individuals brought together by personal experience formalise their support work into a Northern Ireland charity.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2010s</div>
+        <div class="timeline-title">Counselling, advice and financial support grow</div>
+        <div class="timeline-desc">The charity's service offer expands to include counselling, benefits guidance, travel and essential expenses, and a flagship charity shop opens on the Woodstock Road in Belfast.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">Recent years</div>
+        <div class="timeline-title">Hopefield House opens</div>
+        <div class="timeline-desc">A three-bedroom respite home in Portrush, just minutes from the award-winning North Coast beaches, becomes available free of charge to cancer patients and their families.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2025</div>
+        <div class="timeline-title">Voucher scheme &amp; clinical referrer portal</div>
+        <div class="timeline-desc">A new automated grocery voucher scheme, in partnership with Tesco, allows clinical referrers across Northern Ireland to refer eligible patients directly into financial support.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-eyebrow">What guides us</div>
+    <h2 class="section-heading">Three things, simply.</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-number">01</div>
+        <div class="value-title">Practical first</div>
+        <div class="value-desc">If it helps a family pay a bill, get to an appointment, or eat a hot meal — that's our work. We measure ourselves in outcomes, not statements.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-number">02</div>
+        <div class="value-title">Local, properly</div>
+        <div class="value-desc">100% of what we raise stays in Northern Ireland. We know the families, the postcodes, and the hospitals. That's not a slogan — it's an operating model.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-number">03</div>
+        <div class="value-title">Without ceremony</div>
+        <div class="value-desc">No long forms unless we genuinely need them. No gatekeeping. The barrier to support should be lower than the difficulty of asking for it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="recognition-band">
+  <h2>Multi-award-winning, locally recognised.</h2>
+  <p>Bringing Hope is recognised across Northern Ireland for the quality and warmth of the support we provide. Our work is made possible by partnerships with local businesses, healthcare professionals, and a community that turns up for its own.</p>
+  <div class="recognition-logos">
+    <div class="recognition-logo">Award placeholder</div>
+    <div class="recognition-logo">Award placeholder</div>
+    <div class="recognition-logo">Award placeholder</div>
+    <div class="recognition-logo">Award placeholder</div>
+  </div>
+</section>
+
+<section class="section" style="background: var(--teal-ink); color: var(--cream); text-align: center;">
+  <div class="section-inner" style="max-width: 720px;">
+    <h2 style="font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(32px, 4.5vw, 48px); letter-spacing: -0.02em; margin-bottom: 24px;">Want to know more — or get involved?</h2>
+    <p style="font-size: 18px; line-height: 1.6; opacity: 0.85; margin-bottom: 36px;">Whether you're looking for support, considering a corporate partnership, or thinking about leaving a gift in your will — we'd love to hear from you.</p>
+    <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+      <a href="contact.html" class="btn btn-yellow btn-large">Get in touch →</a>
+      <a href="get-involved.html" class="btn btn-white btn-large" style="border: 1.5px solid rgba(255,255,255,0.3);">Ways to help</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Bringing Hope NI</h3>
+        <p>Practical support for cancer patients and their families across Northern Ireland.</p>
+        <div class="footer-contact">
+          374 Woodstock Road, Belfast BT6 9DQ<br>
+          <a href="tel:02890450244">02890 450 244</a><br>
+          <a href="mailto:info@bringinghopeni.org">info@bringinghopeni.org</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="about.html">Our story</a></li>
+          <li><a href="hopefield.html">Hopefield House</a></li>
+          <li><a href="get-involved.html#corporate">Corporate partners</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="get-support.html">Apply for support</a></li>
+          <li><a href="referrer-portal.html">Clinical referrer portal</a></li>
+          <li><a href="get-support.html#hub">Support hub</a></li>
+          <li><a href="contact.html">Speak to someone</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Give</h4>
+        <ul>
+          <li><a href="get-involved.html#donate">Donate</a></li>
+          <li><a href="get-involved.html#events">Fundraising events</a></li>
+          <li><a href="get-involved.html#wills">Gifts in Wills</a></li>
+          <li><a href="https://www.charity.ebay.co.uk/charity/i/Bringing-Hope/383416">Charity shop</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Bringing Hope to People with Cancer · Registered NI Charity NIC102576</div>
+      <div class="socials">
+        <a href="https://www.instagram.com/bringinghopeni/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07c-1.28.06-2.15.27-2.91.56-.79.31-1.46.72-2.13 1.39A5.9 5.9 0 0 0 .63 4.15c-.3.76-.5 1.63-.56 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.27 2.15.56 2.91.31.79.72 1.46 1.39 2.13a5.9 5.9 0 0 0 2.13 1.39c.76.3 1.63.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.28-.06 2.15-.27 2.91-.56a5.9 5.9 0 0 0 2.13-1.39 5.9 5.9 0 0 0 1.39-2.13c.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.27-2.15-.56-2.91a5.9 5.9 0 0 0-1.39-2.13A5.9 5.9 0 0 0 19.85.63c-.76-.3-1.63-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
+        <a href="https://www.facebook.com/BringingHopeToPeopleWithCancerNI" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.27h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg></a>
+        <a href="https://www.youtube.com" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8c.3 1 1.1 1.8 2.1 2.1 1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+      </div>
+      <div class="legal-links">
+        <a href="#privacy">Privacy</a>
+        <a href="#cookies">Cookies</a>
+        <a href="#accessibility">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

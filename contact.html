@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Bringing Hope NI</title>
+<meta name="description" content="Contact Bringing Hope NI by phone, email, or in person at our base on 374 Woodstock Road, Belfast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: flex-start;
+}
+
+.contact-channels {
+  display: grid;
+  gap: 18px;
+  margin-top: 36px;
+}
+.channel {
+  padding: 24px 28px;
+  background: var(--white);
+  border-radius: var(--rad);
+  border: 1px solid var(--grey-soft);
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  transition: all .2s;
+}
+.channel:hover { border-color: var(--teal); transform: translateX(4px); }
+.channel-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: var(--yellow-soft);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.channel-icon svg {
+  width: 22px; height: 22px;
+  stroke: var(--teal-deep); fill: none;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.channel-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grey-mid);
+  margin-bottom: 6px;
+}
+.channel-value {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--teal-ink);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.channel-value a { color: var(--teal-ink); }
+.channel-value a:hover { color: var(--teal); }
+.channel-meta { font-size: 13px; color: var(--grey-mid); }
+
+.contact-form-panel {
+  background: var(--white);
+  border-radius: var(--rad);
+  padding: 48px;
+  border: 1px solid var(--grey-soft);
+}
+.contact-form-panel h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+.contact-form-panel .form-intro {
+  color: var(--grey-mid);
+  font-size: 15px;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.opening-hours-band {
+  background: var(--cream-warm);
+  padding: 80px 32px;
+}
+.hours-grid {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.hours-list {
+  margin-top: 24px;
+}
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--grey-soft);
+  font-size: 16px;
+}
+.hours-row:last-child { border-bottom: none; }
+.hours-day {
+  font-weight: 600;
+  color: var(--teal-ink);
+}
+.hours-time {
+  color: var(--grey-mid);
+  font-variant-numeric: tabular-nums;
+}
+.hours-row.closed .hours-time { color: var(--red); font-weight: 500; }
+
+.map-visual {
+  aspect-ratio: 4/3;
+  border-radius: var(--rad);
+  background: linear-gradient(135deg, var(--cream) 0%, var(--cream-warm) 100%);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+.map-grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(6, 43, 57, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 43, 57, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.map-road {
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 30px;
+  background: var(--grey-soft);
+  transform: translateY(-50%) rotate(-3deg);
+}
+.map-road::after {
+  content: 'Woodstock Road';
+  position: absolute;
+  bottom: -22px; left: 32px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--grey-mid);
+  letter-spacing: 0.08em;
+}
+.map-pin-large {
+  position: absolute;
+  top: 42%; left: 48%;
+  width: 40px; height: 40px;
+  background: var(--yellow);
+  border: 3px solid var(--teal-ink);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  z-index: 2;
+}
+.map-pin-large::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  background: var(--teal-ink);
+  border-radius: 50%;
+}
+.map-label {
+  position: absolute;
+  bottom: 24px; left: 24px;
+  background: var(--white);
+  padding: 12px 16px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-soft);
+  font-size: 13px;
+  z-index: 3;
+}
+.map-label strong { display: block; font-family: 'Fraunces', serif; font-size: 16px; font-weight: 500; margin-bottom: 2px; }
+.map-label span { color: var(--grey-mid); }
+
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 50px; }
+  .hours-grid { grid-template-columns: 1fr; gap: 40px; }
+  .contact-form-panel { padding: 32px 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="announcement editable-marker">
+  Hopefield House respite stays now booking for spring 2026 —
+  <a href="get-support.html">apply for a stay</a>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-mark"></span>Bringing Hope NI</a>
+    <nav class="primary">
+      <a href="about.html">About</a>
+      <a href="get-support.html">Get Support</a>
+      <a href="hopefield.html">Hopefield House</a>
+      <a href="get-involved.html">Get Involved</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a href="get-support.html" class="btn btn-ghost">Get Support</a>
+      <a href="get-involved.html#donate" class="btn btn-yellow">Donate</a>
+    </div>
+    <button class="mobile-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow">Contact</div>
+    <h1>Drop in, call, or <em>send us a note.</em></h1>
+    <p class="lede">Our office is on the Woodstock Road in East Belfast, and you're welcome any time during opening hours. If you'd rather not come in, here's every way to reach us.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="contact-grid">
+
+      <div>
+        <div class="section-eyebrow">Get in touch</div>
+        <h2 class="section-heading" style="font-size: clamp(28px, 4vw, 38px);">However suits you best.</h2>
+
+        <div class="contact-channels">
+          <a href="tel:02890450244" class="channel">
+            <div class="channel-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="channel-label">Call us</div>
+              <div class="channel-value">02890 450 244</div>
+              <div class="channel-meta">Mon–Fri, 9am–5pm</div>
+            </div>
+          </a>
+
+          <a href="mailto:info@bringinghopeni.org" class="channel">
+            <div class="channel-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="channel-label">Email us</div>
+              <div class="channel-value">info@bringinghopeni.org</div>
+              <div class="channel-meta">We aim to reply within 1 working day</div>
+            </div>
+          </a>
+
+          <a href="https://wa.me/447394804296" class="channel">
+            <div class="channel-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div>
+              <div class="channel-label">WhatsApp · Furniture donations</div>
+              <div class="channel-value">07394 804 296</div>
+              <div class="channel-meta">For furniture or large item donations only</div>
+            </div>
+          </a>
+
+          <div class="channel">
+            <div class="channel-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="channel-label">Visit us</div>
+              <div class="channel-value">374 Woodstock Road<br>Belfast BT6 9DQ</div>
+              <div class="channel-meta">Drop in during opening hours</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-panel">
+        <h2>Send us a message</h2>
+        <p class="form-intro">For general enquiries, fundraising questions, partnership ideas, or just to say hello. If you're applying for support, use the <a href="get-support.html" style="color: var(--teal); text-decoration: underline;">support page</a> instead.</p>
+
+        <form onsubmit="event.preventDefault(); alert('Form would submit to Power Automate flow in production.');">
+          <div class="form-row two-col">
+            <div>
+              <label>First name <span class="required">*</span></label>
+              <input type="text" required>
+            </div>
+            <div>
+              <label>Surname <span class="required">*</span></label>
+              <input type="text" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>Email address <span class="required">*</span></label>
+            <input type="email" required>
+          </div>
+
+          <div class="form-row">
+            <label>Phone (optional)</label>
+            <input type="tel">
+          </div>
+
+          <div class="form-row">
+            <label>What's this about? <span class="required">*</span></label>
+            <select required>
+              <option value="">Choose one</option>
+              <option>General enquiry</option>
+              <option>Fundraising / events</option>
+              <option>Corporate partnerships</option>
+              <option>Gifts in Wills</option>
+              <option>Volunteering</option>
+              <option>Press / media</option>
+              <option>Something else</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label>Your message <span class="required">*</span></label>
+            <textarea required placeholder="Tell us a bit about what you're getting in touch about..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-large" style="margin-top: 8px;">Send message →</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="opening-hours-band">
+  <div class="hours-grid">
+    <div>
+      <div class="section-eyebrow">Find us</div>
+      <h2 class="section-heading" style="font-size: clamp(28px, 4vw, 40px);">East Belfast, on the <em>Woodstock Road.</em></h2>
+      <p style="font-size: 17px; line-height: 1.65; color: var(--teal-ink); margin: 20px 0;">Our office and charity shop sit side by side on the Woodstock Road. There's on-street parking nearby, and we're easy to reach by bus from the city centre.</p>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=374+Woodstock+Road,+Belfast+BT6+9DQ" class="btn btn-primary">Get directions →</a>
+
+      <div class="hours-list" style="margin-top: 36px;">
+        <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">9:00 — 5:00</span></div>
+        <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">9:00 — 5:00</span></div>
+        <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">9:00 — 5:00</span></div>
+        <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">9:00 — 5:00</span></div>
+        <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">9:00 — 5:00</span></div>
+        <div class="hours-row closed"><span class="hours-day">Saturday</span><span class="hours-time">Closed</span></div>
+        <div class="hours-row closed"><span class="hours-day">Sunday</span><span class="hours-time">Closed</span></div>
+      </div>
+    </div>
+
+    <div class="map-visual">
+      <div class="map-grid-bg"></div>
+      <div class="map-road"></div>
+      <div class="map-pin-large"></div>
+      <div class="map-label">
+        <strong>Bringing Hope NI</strong>
+        <span>374 Woodstock Road · BT6 9DQ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Bringing Hope NI</h3>
+        <p>Practical support for cancer patients and their families across Northern Ireland.</p>
+        <div class="footer-contact">
+          374 Woodstock Road, Belfast BT6 9DQ<br>
+          <a href="tel:02890450244">02890 450 244</a><br>
+          <a href="mailto:info@bringinghopeni.org">info@bringinghopeni.org</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="about.html">Our story</a></li>
+          <li><a href="hopefield.html">Hopefield House</a></li>
+          <li><a href="get-involved.html#corporate">Corporate partners</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="get-support.html">Apply for support</a></li>
+          <li><a href="referrer-portal.html">Clinical referrer portal</a></li>
+          <li><a href="get-support.html#hub">Support hub</a></li>
+          <li><a href="contact.html">Speak to someone</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Give</h4>
+        <ul>
+          <li><a href="get-involved.html#donate">Donate</a></li>
+          <li><a href="get-involved.html#events">Fundraising events</a></li>
+          <li><a href="get-involved.html#wills">Gifts in Wills</a></li>
+          <li><a href="https://www.charity.ebay.co.uk/charity/i/Bringing-Hope/383416">Charity shop</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Bringing Hope to People with Cancer · Registered NI Charity NIC102576</div>
+      <div class="socials">
+        <a href="https://www.instagram.com/bringinghopeni/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07c-1.28.06-2.15.27-2.91.56-.79.31-1.46.72-2.13 1.39A5.9 5.9 0 0 0 .63 4.15c-.3.76-.5 1.63-.56 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.27 2.15.56 2.91.31.79.72 1.46 1.39 2.13a5.9 5.9 0 0 0 2.13 1.39c.76.3 1.63.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.28-.06 2.15-.27 2.91-.56a5.9 5.9 0 0 0 2.13-1.39 5.9 5.9 0 0 0 1.39-2.13c.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.27-2.15-.56-2.91a5.9 5.9 0 0 0-1.39-2.13A5.9 5.9 0 0 0 19.85.63c-.76-.3-1.63-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
+        <a href="https://www.facebook.com/BringingHopeToPeopleWithCancerNI" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.27h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg></a>
+        <a href="https://www.youtube.com" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8c.3 1 1.1 1.8 2.1 2.1 1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+      </div>
+      <div class="legal-links">
+        <a href="#privacy">Privacy</a>
+        <a href="#cookies">Cookies</a>
+        <a href="#accessibility">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
